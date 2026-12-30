@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lachaume · Tableau de bord de la direction</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+:root{--encre:#221F20;--ivoire:#F7F4EE;--or:#A8875A;--rose:#A8475B;--sauge:#7C8A6B;--gris:#6F675E;--filet:#E7E0D4;--carte:#FFFDF9}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ivoire);color:var(--encre);font:400 15px/1.5 'Jost',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1320px;margin:0 auto;padding:0 32px}
+header{padding:34px 0 22px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;border-bottom:1px solid var(--filet)}
+.logo{height:58px;width:auto;display:block}
+.titre{text-align:right}
+h1{font:500 34px/1.1 'Cormorant Garamond',Georgia,serif;letter-spacing:.01em}
+.sous{color:var(--gris);font-size:14px;margin-top:6px}
+.simu{display:inline-flex;align-items:center;gap:8px;margin-top:10px;border:1px solid var(--or);color:#7D6340;background:#FBF6EC;border-radius:999px;padding:4px 14px;font-size:12.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
+.simu::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--or)}
+.filtres{position:sticky;top:0;z-index:5;background:rgba(247,244,238,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--filet);padding:14px 0}
+.frow{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:flex-end}
+.fl{display:flex;flex-direction:column;gap:4px}
+.fl label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gris)}
+select{appearance:none;-webkit-appearance:none;font:inherit;font-size:14px;color:var(--encre);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23221F20' fill='none' stroke-width='1.3'/%3E%3C/svg%3E") no-repeat right 12px center;border:1px solid #DCD3C4;border-radius:6px;padding:8px 32px 8px 12px;min-width:150px;cursor:pointer}
+.per{display:flex;gap:6px;align-items:center}.per span{color:var(--gris);font-size:13px}
+.per select{min-width:124px}
+#chips{display:flex;gap:6px;flex-wrap:wrap}
+#chips button,#raz{font:inherit;font-size:13px;border:1px solid #DCD3C4;background:transparent;border-radius:999px;padding:7px 13px;cursor:pointer;color:var(--encre)}
+#chips button.on{background:var(--encre);color:var(--ivoire);border-color:var(--encre)}
+#raz{border-color:transparent;text-decoration:underline;text-underline-offset:3px;color:var(--gris)}
+.selection{margin-top:10px;font-size:13px;color:var(--gris)}.selection b{color:var(--encre);font-weight:500}
+main{padding:26px 0 40px}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.k{background:var(--carte);border:1px solid var(--filet);border-radius:10px;padding:18px 18px 16px;position:relative;overflow:hidden}
+.k::after{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:var(--or);opacity:.55}
+.k.alerte::after{background:var(--rose);opacity:1}
+.kl{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gris)}
+.kv{font:600 34px/1.1 'Cormorant Garamond',Georgia,serif;margin:8px 0 4px;white-space:nowrap}
+.ks{font-size:13px;color:var(--gris)}
+.grille{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin-top:14px}
+.carte{background:var(--carte);border:1px solid var(--filet);border-radius:10px;padding:20px 22px;min-width:0}
+.s12{grid-column:span 12}.s8{grid-column:span 8}.s7{grid-column:span 7}.s6{grid-column:span 6}.s5{grid-column:span 5}.s4{grid-column:span 4}
+h2{font:500 23px/1.2 'Cormorant Garamond',Georgia,serif}
+.ct{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+.cs{font-size:13px;color:var(--gris);margin-bottom:12px}
+.leg{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--gris)}
+.leg i,.li i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.h300{position:relative;height:300px}.h240{position:relative;height:240px}.h220{position:relative;height:220px}.h200{position:relative;height:200px}
+.tfs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.tf{border-top:1px solid var(--filet);padding-top:12px}
+.tfn{font:500 19px/1.2 'Cormorant Garamond',Georgia,serif}.tfq{font-size:12.5px;color:var(--gris)}
+.tfv{font:600 28px/1.15 'Cormorant Garamond',Georgia,serif;margin-top:6px;color:var(--rose)}.tfx{font-size:12.5px;color:var(--gris)}
+.canal{display:grid;grid-template-columns:190px 1fr;gap:18px;align-items:center}
+.donut{position:relative;height:190px}
+.centre{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.centre b{font:600 24px 'Cormorant Garamond',serif}.centre span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gris)}
+.li{display:grid;grid-template-columns:auto 1fr auto auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--filet);font-size:14px}
+.li:last-child{border-bottom:0}.lv{font-weight:500}.lp{color:var(--gris);min-width:54px;text-align:right}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gris);font-weight:400;text-align:left;padding:0 8px 10px;border-bottom:1px solid var(--filet)}
+th.nb,td.nb{text-align:right}
+td{padding:9px 8px;border-bottom:1px solid var(--filet);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.rg{font:600 20px 'Cormorant Garamond',serif;color:var(--or);width:34px}
+.cr{display:flex;gap:12px;align-items:center}.cr img{width:38px;height:52px;object-fit:cover;border-radius:3px;flex:none;background:#eee}
+.crn{font-weight:500}.crf{font-size:12.5px;color:var(--gris)}
+.ca{min-width:150px;font-weight:500}.barre{width:140px;margin-left:auto;height:3px;background:#EFE9DE;border-radius:2px;margin-top:5px}.barre span{display:block;height:100%;background:var(--or);border-radius:2px;margin-left:auto}
+.pc{color:var(--gris);width:70px}
+.vide{text-align:center;color:var(--gris);padding:30px}
+.hyp{margin-top:14px}
+.hyp ol{padding-left:20px;columns:2;column-gap:40px;font-size:14px;color:#3E3936}
+.hyp li{margin-bottom:8px;break-inside:avoid}
+.note{font-size:12.5px;color:var(--gris);margin-top:4px}
+footer{border-top:1px solid var(--filet);padding:20px 0 34px;font-size:12.5px;color:var(--gris);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}.s8,.s7,.s6,.s5,.s4{grid-column:span 12}}
+@media (max-width:640px){
+ .wrap{padding:0 16px}
+ header{flex-direction:column;align-items:flex-start;padding:22px 0 16px}.titre{text-align:left}.logo{height:46px}
+ h1{font-size:28px}
+ .filtres{position:static}
+ .frow{gap:10px}.fl{width:100%}.per{width:100%}.per select{flex:1;min-width:0}select{width:100%}
+ #chips button{padding:6px 11px}
+ .kpis{grid-template-columns:1fr 1fr;gap:10px}.k{padding:14px}.kv{font-size:27px}.k:first-child{grid-column:span 2}
+ .carte{padding:16px}
+ .tfs{grid-template-columns:1fr;gap:6px}.tf{display:grid;grid-template-columns:1fr auto;column-gap:10px}.tfv{grid-row:1/3;grid-column:2;align-self:center;margin:0}
+ .canal{grid-template-columns:1fr}.donut{height:180px}
+ .h300{height:240px}
+ .hyp ol{columns:1}
+ th.pc,td.pc{display:none}.ca{min-width:0;width:74px}.barre{width:62px}.cr img{width:30px;height:42px}td{padding:8px 4px}th{padding:0 4px 8px;font-size:10px}.crn{font-size:13.5px}.crf{font-size:12px}
+ .lv0{display:none}.fraz{width:auto}#raz{padding:4px 0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <img class="logo" src="assets/lachaume_logo.svg" alt="Lachaume, maître fleuriste depuis 1845, Paris">
+  <div class="titre">
+    <h1>Tableau de bord de la direction</h1>
+    <div class="sous">Ventes, saisonnalité et livraisons · année 2026 · catalogue du 30 décembre 2026</div>
+    <a class="simu" href="#hypotheses">Simulation sur hypothèses</a>
+  </div>
+</header>
+</div>
+<div class="filtres"><div class="wrap">
+  <div class="frow">
+    <div class="fl"><label for="fDe">Période</label><div class="per"><select id="fDe" aria-label="Premier mois"></select><span>à</span><select id="fA" aria-label="Dernier mois"></select></div></div>
+    <div class="fl"><label class="lv0">&nbsp;</label><div id="chips"><button data-de="0" data-a="11">12 mois</button><button data-de="0" data-a="2">T1</button><button data-de="3" data-a="5">T2</button><button data-de="6" data-a="8">T3</button><button data-de="9" data-a="11">T4</button></div></div>
+    <div class="fl"><label for="fCanal">Canal</label><select id="fCanal"></select></div>
+    <div class="fl"><label for="fFam">Famille</label><select id="fFam"></select></div>
+    <div class="fl"><label for="fZone">Zone de livraison</label><select id="fZone"></select></div>
+    <div class="fl fraz"><label class="lv0">&nbsp;</label><button id="raz">Réinitialiser</button></div>
+  </div>
+  <div class="selection">Sélection : <b id="selection"></b></div>
+</div></div>
+<main class="wrap">
+  <section class="kpis">
+    <div class="k"><div class="kl">Chiffre d'affaires</div><div class="kv" id="kCA"></div><div class="ks" id="kCAs"></div></div>
+    <div class="k"><div class="kl">Commandes</div><div class="kv" id="kN"></div><div class="ks" id="kNs"></div></div>
+    <div class="k"><div class="kl">Panier moyen</div><div class="kv" id="kP"></div><div class="ks" id="kPs"></div></div>
+    <div class="k" id="kLcard"><div class="kl">Livraisons à l'heure</div><div class="kv" id="kL"></div><div class="ks" id="kLs"></div></div>
+    <div class="k"><div class="kl">Pièces vendues</div><div class="kv" id="kQ"></div><div class="ks" id="kQs"></div></div>
+  </section>
+  <section class="grille">
+    <div class="carte s7">
+      <div class="ct"><h2>Saisonnalité sur 12 mois</h2><div class="leg" id="legMois"></div></div>
+      <div class="cs">Chiffre d'affaires par mois et par canal ; la période choisie est en couleur pleine.</div>
+      <div class="h300"><canvas id="gMois" aria-label="Chiffre d'affaires par mois et par canal"></canvas></div>
+    </div>
+    <div class="carte s5">
+      <div class="ct"><h2>Les temps forts</h2></div>
+      <div class="cs">Chiffre d'affaires par semaine ; pointillé or : semaine moyenne de l'année.</div>
+      <div class="h200"><canvas id="gSem" aria-label="Chiffre d'affaires par semaine"></canvas></div>
+      <div class="tfs" id="tempsForts"></div>
+    </div>
+    <div class="carte s6">
+      <div class="ct"><h2>Chiffre d'affaires par canal</h2></div>
+      <div class="cs">Boutique, ventes en ligne, cadeaux d'entreprise et réceptions.</div>
+      <div class="canal"><div class="donut"><canvas id="gCanal" aria-label="Répartition par canal"></canvas><div class="centre"><b id="centreCanal"></b><span>au total</span></div></div><div id="legCanal"></div></div>
+    </div>
+    <div class="carte s6">
+      <div class="ct"><h2>Chiffre d'affaires par famille</h2></div>
+      <div class="cs">Le blé, signature de la maison, face aux fleurs fraîches, séchées et éternelles.</div>
+      <div class="h220"><canvas id="gFam" aria-label="Chiffre d'affaires par famille"></canvas></div>
+    </div>
+    <div class="carte s6">
+      <div class="ct"><h2>Panier moyen par canal</h2></div>
+      <div class="cs">Montant moyen d'une commande (échelle logarithmique).</div>
+      <div class="h220"><canvas id="gPanier" aria-label="Panier moyen par canal"></canvas></div>
+    </div>
+    <div class="carte s6">
+      <div class="ct"><h2>Livraisons à l'heure par zone</h2></div>
+      <div class="cs">Livré dans le délai promis : J+1 avant midi à Paris, Neuilly et Boulogne, 5 à 7 jours ouvrés ailleurs. En rose : sous le repère de 95 %.</div>
+      <div class="h220"><canvas id="gLiv" aria-label="Livraisons à l'heure par zone"></canvas></div>
+    </div>
+    <div class="carte s12">
+      <div class="ct"><h2>Les dix créations qui font le chiffre</h2></div>
+      <div class="cs">Classées par chiffre d'affaires sur la sélection ; noms, photos et prix « à partir de » du catalogue en ligne.</div>
+      <table><thead><tr><th>#</th><th>Création</th><th class="nb">Pièces</th><th class="nb">Chiffre d'affaires</th><th class="nb pc">Part</th></tr></thead><tbody id="top"></tbody></table>
+    </div>
+    <div class="carte s12 hyp" id="hypotheses">
+      <div class="ct"><h2>Simulation sur hypothèses</h2></div>
+      <div class="cs">Le catalogue est réel ; les ventes, commandes et livraisons sont simulées tant que les exports de caisse et de la boutique en ligne ne sont pas branchés.</div>
+      <ol>
+        <li><b>Catalogue réel</b> : 36 créations, noms, photos et prix de chaque déclinaison relevés sur maisonlachaume.com le 30 décembre 2026. Montants au prix catalogue, sans remise.</li>
+        <li><b>Familles</b> selon les rubriques du site ; les créations mêlant blé et fleurs séchées sont comptées en blé, les deux couronnes de fin d'année en fleurs séchées.</li>
+        <li><b>Volumes</b> : environ 12 commandes par jour d'ouverture en boutique (lundi au samedi, samedi plus chargé), 8 à 9 en ligne, une commande d'entreprise par jour ouvré (3 à 50 pièces), près de deux réceptions par semaine (12 à 100 pièces), avant effet des temps forts.</li>
+        <li><b>Saisonnalité</b> : pics de la Saint-Valentin (14 février), de la Fête des mères (31 mai 2026) et de Noël (montée du 1er au 24 décembre), creux d'août ; cadeaux d'entreprise concentrés en novembre et décembre, réceptions en juin et de septembre à octobre.</li>
+        <li><b>Livraison</b> : fleurs fraîches livrées seulement à Paris, Neuilly et Boulogne ; les autres créations aussi en Europe, au Royaume-Uni et aux États-Unis. Les retraits en boutique ne comptent pas dans le taux de livraison.</li>
+        <li><b>Ponctualité</b> : taux de base de 96,5 % à Paris, 95 % à Neuilly et Boulogne, 93 % en Europe, 89 % au Royaume-Uni, 87 % aux États-Unis, 98,5 % pour les installations de réception ; 5 à 11 points de moins les jours de pic. Repère de 95 % retenu pour l'alerte.</li>
+        <li><b>Une commande</b> correspond à une création, en une ou plusieurs pièces. Période couverte : du 1er janvier au 29 décembre 2026.</li>
+        <li><b>Pour passer au réel</b> : remplacer la feuille « Ventes » du classeur par l'export des ventes ; les indicateurs et graphiques se recalculent sans autre changement.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+<div class="wrap"><footer><span>Lachaume · 103 rue du Faubourg Saint-Honoré, Paris 8e</span><span>Simulation sur hypothèses · catalogue relevé le 30 décembre 2026</span></footer></div>
+<script src="assets/chart.umd.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
