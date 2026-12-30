@@ -92,7 +92,7 @@
 
     // 2. rythme hebdomadaire + temps forts
     const Wk = Array.from({ length: NW }, () => 0); A.forEach(r => Wk[r.w] += r.m);
-    const lab = Array.from({ length: NW }, (_, w) => { const d = jour(w * 7 - 3); return d.getUTCDate() + ' ' + MOIS[d.getUTCMonth()]; });
+    const lab = Array.from({ length: NW }, (_, w) => { const d = jour(Math.max(0, w * 7 - 3)); return d.getUTCDate() + ' ' + MOIS[d.getUTCMonth()]; });
     const moy = caA / (363 / 7);
     const pk = TF.map(t => { const ws = Math.floor((t.b + 3) / 7); return ws; });
     chart('gSem', {
